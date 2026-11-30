@@ -21,7 +21,7 @@ public class HizmetController : Controller
         return View(await _context.Hizmetler.ToListAsync());
     }
 
-    // GET: HIZMETS/Details/5
+    // GET: HIZMET/HizmetDetayi
     public async Task<IActionResult> HizmetDetayi(int? id)
     {
         if (id == null)
@@ -61,7 +61,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMETS/Edit/5
+    // GET: HIZMET/HizmetDuzenle
     public async Task<IActionResult> HizmetDuzenle(int? id)
     {
         if (id == null)
@@ -77,7 +77,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // POST: HIZMETS/Edit/5
+    // POST: HIZMET/HizmetDuzenle
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
@@ -112,7 +112,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMETS/Delete/5
+    // GET: HIZMET/HizmetSil
     public async Task<IActionResult> HizmetSil(int? id)
     {
         if (id == null)
@@ -130,7 +130,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // POST: HIZMETS/Delete/5
+    // POST: HIZMET/HizmetSil
     [HttpPost, ActionName("HizmetSil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)

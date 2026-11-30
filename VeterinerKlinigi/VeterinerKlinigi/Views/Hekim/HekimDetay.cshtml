@@ -1,0 +1,59 @@
+@model VeterinerKlinigi.Models.Hekim
+
+@{
+    ViewData["Title"] = "HekimDetay";
+}
+
+<h1>Hekim detay</h1>
+
+<div>
+    <h4>Hekim</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AdSoyad)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AdSoyad)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Uzmanliklar)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Uzmanliklar)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.KullaniciId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.KullaniciId)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Kullanici)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Kullanici)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Hizmetler)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Hizmetler)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Musaitlikler)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Musaitlikler)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="HekimDuzenle" asp-route-id="@Model?.Id">Duzenle</a> |
+    <a asp-action="Index">Listeye geri don</a>
+</div>

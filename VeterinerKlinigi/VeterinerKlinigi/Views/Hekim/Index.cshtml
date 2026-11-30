@@ -1,0 +1,65 @@
+@model IEnumerable<VeterinerKlinigi.Models.Hekim>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Hekimler</h1>
+
+<p>
+    <a asp-action="HekimEkle">Yeni hekim ekle</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AdSoyad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Uzmanliklar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.KullaniciId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Kullanici)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Hizmetler)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Musaitlikler)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.AdSoyad)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Uzmanliklar)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.KullaniciId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Kullanici)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Hizmetler)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Musaitlikler)
+            </td>
+            <td>
+                <a asp-action="HekimDuzenle" asp-route-id="@item.Id">Duzenle</a> |
+                <a asp-action="HekimDetay" asp-route-id="@item.Id">Detay</a> |
+                <a asp-action="HekimSil" asp-route-id="@item.Id">Sil</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
