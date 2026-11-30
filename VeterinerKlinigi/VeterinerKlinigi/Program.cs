@@ -55,4 +55,9 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
+
+using (var kapsam = app.Services.CreateScope())
+{
+    await DataSeeding.BaslatAsync(kapsam.ServiceProvider);
+}
 app.Run();
