@@ -1,60 +1,57 @@
-@model VeterinerKlinigi.Models.Hekim
-
+@model VeterinerKlinigi.Models.GorunumModelleri.HekimOlusturModeli
 @{
-    ViewData["Title"] = "HekimEkle";
+    ViewData["Title"] = "Yeni Hekim";
 }
 
-<h1>Hekim Ekle</h1>
-
-<h4>Hekim</h4>
+<h1>Yeni Hekim</h1>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="HekimEkle">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label asp-for="AdSoyad" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="AdSoyad" class="form-label"></label>
                 <input asp-for="AdSoyad" class="form-control" />
                 <span asp-validation-for="AdSoyad" class="text-danger"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Uzmanliklar" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="Uzmanliklar" class="form-label"></label>
                 <input asp-for="Uzmanliklar" class="form-control" />
                 <span asp-validation-for="Uzmanliklar" class="text-danger"></span>
             </div>
-
-            @*<div class="form-group">
-                <label asp-for="KullaniciId" class="control-label"></label>
-                <input asp-for="KullaniciId" class="form-control" />
-                <span asp-validation-for="KullaniciId" class="text-danger"></span>
-            </div>*@
-
-            <div class="form-group">
-                <label asp-for="Kullanici" class="control-label"></label>
-                <input asp-for="Kullanici" class="form-control" />
-                <span asp-validation-for="Kullanici" class="text-danger"></span>
+            <div class="mb-3">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Parola" class="form-label"></label>
+                <input asp-for="Parola" class="form-control" />
+                <span asp-validation-for="Parola" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Hizmetler" class="control-label"></label>
-                <input asp-for="Hizmetler" class="form-control" />
-                <span asp-validation-for="Hizmetler" class="text-danger"></span>
+            <div class="mb-3">
+                <label class="form-label">Verebildiği Hizmetler</label>
+                @foreach (var hizmet in (List<Hizmet>)ViewBag.Hizmetler)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="SecilenHizmetIdleri"
+                               value="@hizmet.Id" id="hizmet_@hizmet.Id"
+                               @(Model.SecilenHizmetIdleri.Contains(hizmet.Id) ? "checked" : "") />
+                        <label class="form-check-label" for="hizmet_@hizmet.Id">@hizmet.Ad</label>
+                    </div>
+                }
             </div>
 
-            <div class="form-group">
-                <label asp-for="Musaitlikler" class="control-label"></label>
-                <input asp-for="Musaitlikler" class="form-control" />
-                <span asp-validation-for="Musaitlikler" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="ekle" class="btn btn-primary" />
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Listeye geri don</a>
-</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

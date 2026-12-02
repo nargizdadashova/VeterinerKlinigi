@@ -1,0 +1,98 @@
+@model VeterinerKlinigi.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "HayvanSil";
+}
+
+<h1>Hayvan sil</h1>
+
+<h3>Hayvanı silerseniz aşı kayıtları ve randevuları da silinir.</h3>
+<div>
+    <h4>VeterinerKlinigi.Models.EvcilHayvan</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SahipId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SahipId)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Sahip)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Sahip)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Ad)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ad)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Tur)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Tur)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Irk)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Irk)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DogumTarihi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DogumTarihi)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Kilo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Kilo)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FotografYolu)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FotografYolu)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Asilar)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Asilar)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Randevular)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Randevular)
+        </dd>
+    </dl>
+    <form asp-action="HayvanSil">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

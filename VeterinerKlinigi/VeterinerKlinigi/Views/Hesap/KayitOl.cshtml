@@ -1,0 +1,37 @@
+﻿@model VeterinerKlinigi.Models.GorunumModelleri.KayitOlModeli
+@{ ViewData["Title"] = "Kayıt Ol"; }
+
+<h1>Kayıt Ol</h1>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="KayitOl">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="AdSoyad" class="form-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Parola" class="form-label"></label>
+                <input asp-for="Parola" class="form-control" />
+                <span asp-validation-for="Parola" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ParolaTekrar" class="form-label"></label>
+                <input asp-for="ParolaTekrar" class="form-control" />
+                <span asp-validation-for="ParolaTekrar" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,18 +1,21 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
 builder.Services.AddDbContext<UygulamaDbContext>(options =>
     options.UseNpgsql(connectionString));
+
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<Kullanici>(options => {
+builder.Services.AddIdentity<Kullanici, IdentityRole>(options =>
+{
     options.SignIn.RequireConfirmedAccount = false;
 
     options.Password.RequiredLength = 3;
@@ -21,9 +24,16 @@ builder.Services.AddDefaultIdentity<Kullanici>(options => {
     options.Password.RequireUppercase = false;
     options.Password.RequireNonAlphanumeric = false;
 })
+.AddEntityFrameworkStores<UygulamaDbContext>()
+.AddDefaultTokenProviders();
 
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<UygulamaDbContext>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Hesap/Giris";
+    options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
+    options.ReturnUrlParameter = "donusAdresi";
+});
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -43,6 +53,7 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -52,12 +63,9 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.MapRazorPages()
-   .WithStaticAssets();
-
-
 using (var kapsam = app.Services.CreateScope())
 {
     await DataSeeding.BaslatAsync(kapsam.ServiceProvider);
 }
+
 app.Run();

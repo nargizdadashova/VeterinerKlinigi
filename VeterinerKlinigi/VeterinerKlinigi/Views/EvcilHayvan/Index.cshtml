@@ -1,0 +1,37 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+}
+
+<h1>Hayvanlarım</h1>
+<p><a asp-action="HayvanEkle" class="btn btn-primary">Yeni Hayvan Ekle</a></p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Adı</th>
+            <th>Türü</th>
+            <th>Irkı</th>
+            <th>Doğum Tarihi</th>
+            <th>Kilo (kg)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Ad</td>
+                <td>@item.Tur</td>
+                <td>@item.Irk</td>
+                <td>@item.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                <td>@item.Kilo</td>
+                <td class="text-end">
+                    <a asp-action="HayvanDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <a asp-action="HayvanDetay" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+                    <a asp-action="HayvanSil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

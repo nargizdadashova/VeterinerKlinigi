@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 namespace VeterinerKlinigi.Models.GorunumModelleri;
 
-public class HekimOlustur 
+public class HekimOlusturModeli 
 {
     [Display(Name = "Ad Soyad")]
     [Required(ErrorMessage = "Ad soyad zorunludur.")]

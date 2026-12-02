@@ -1,160 +1,202 @@
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using VeterinerKlinigi.Models;
-using VeterinerKlinigi.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-[Authorize(Roles ="Admin")]
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.Data;
+using VeterinerKlinigi.Models;
+using VeterinerKlinigi.Models.GorunumModelleri;
 
+[Authorize(Roles = "Admin")]
 public class HekimController : Controller
 {
     private readonly UygulamaDbContext _context;
-    private readonly UserManager<Kullanici> _kullaniciYoneticisi; 
+    private readonly UserManager<Kullanici> _kullaniciYoneticisi;
 
-    public HekimController(UygulamaDbContext context,UserManager<Kullanici> kullaniciYoneticisi)
+    public HekimController(UygulamaDbContext context, UserManager<Kullanici> kullaniciYoneticisi)
     {
         _context = context;
-        _kullaniciYoneticisi=kullaniciYoneticisi;
+        _kullaniciYoneticisi = kullaniciYoneticisi;
     }
 
+    // Formdaki hizmet kutucukları için hizmetleri veritabanından yükler
     private async Task HizmetleriYukle()
     {
         ViewBag.Hizmetler = await _context.Hizmetler.OrderBy(h => h.Ad).ToListAsync();
     }
 
-    // GET: HEKIM
-    public async Task<IActionResult> Index()    
+    // GET: Hekim
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.Hekimler.ToListAsync());
+        var hekimler = await _context.Hekimler
+            .Include(h => h.Kullanici)
+            .Include(h => h.Hizmetler).ThenInclude(x => x.Hizmet)
+            .ToListAsync();
+        return View(hekimler);
+
     }
 
-    // GET: HEKIM/HekimDetay
+    // GET: Hekim/HekimDetay/5
     public async Task<IActionResult> HekimDetay(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
         var hekim = await _context.Hekimler
+            .Include(h => h.Hizmetler).ThenInclude(x => x.Hizmet)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (hekim == null)
-        {
-            return NotFound();
-        }
+        if (hekim == null) return NotFound();
 
         return View(hekim);
     }
 
-    // GET: HEKIM/HekimEkle
-    public IActionResult HekimEkle()
+    // GET: Hekim/HekimEkle
+    public async Task<IActionResult> HekimEkle()
     {
-        return View();
+        await HizmetleriYukle();
+        return View(new HekimOlusturModeli());
     }
 
-    // POST: HEKIM/HekimEkle
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Hekim/HekimEkle
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> HekimEkle ([Bind("Id,AdSoyad,Uzmanliklar,,Kullanici,Hizmetler,Musaitlikler")] Hekim hekim)
+    public async Task<IActionResult> HekimEkle(HekimOlusturModeli model)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(hekim);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            await HizmetleriYukle();
+            return View(model);
         }
-        return View(hekim);
+
+        // 1) Giriş hesabını oluştur
+        var kullanici = new Kullanici
+        {
+            UserName = model.Eposta,
+            Email = model.Eposta,
+            EmailConfirmed = true,
+            AdSoyad = model.AdSoyad
+        };
+        var sonuc = await _kullaniciYoneticisi.CreateAsync(kullanici, model.Parola);
+        if (!sonuc.Succeeded)
+        {
+            foreach (var hata in sonuc.Errors)
+                ModelState.AddModelError(string.Empty, hata.Description);
+            await HizmetleriYukle();
+            return View(model);
+        }
+
+        // 2) Veteriner rolünü ver
+        await _kullaniciYoneticisi.AddToRoleAsync(kullanici, "Veteriner");
+
+        // 3) Hekim kaydını oluştur ve hesaba bağla
+        var hekim = new Hekim
+        {
+            AdSoyad = model.AdSoyad,
+            Uzmanliklar = model.Uzmanliklar,
+            KullaniciId = kullanici.Id
+        };
+
+        // 4) Seçilen hizmetleri bağla
+        foreach (var hizmetId in model.SecilenHizmetIdleri)
+            hekim.Hizmetler.Add(new HekimHizmet { HizmetId = hizmetId });
+
+        _context.Hekimler.Add(hekim);
+        await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
     }
 
-    // GET: HEKIM/HekimDuzenle
+    // GET: Hekim/HekimDuzenle/5
     public async Task<IActionResult> HekimDuzenle(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var hekim = await _context.Hekimler.FindAsync(id);
-        if (hekim == null)
+        var hekim = await _context.Hekimler
+            .Include(h => h.Hizmetler)
+            .FirstOrDefaultAsync(h => h.Id == id);
+        if (hekim == null) return NotFound();
+
+        var model = new HekimDuzenleModeli
         {
-            return NotFound();
-        }
-        return View(hekim);
+            Id = hekim.Id,
+            AdSoyad = hekim.AdSoyad,
+            Uzmanliklar = hekim.Uzmanliklar,
+            SecilenHizmetIdleri = hekim.Hizmetler.Select(x => x.HizmetId).ToList()
+        };
+        await HizmetleriYukle();
+        return View(model);
     }
 
-    // POST: HEKIM/HekimDuzenle
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Hekim/HekimDuzenle/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> HekimDuzenle(int? id, [Bind("Id,AdSoyad,Uzmanliklar,Kullanici,Hizmetler,Musaitlikler")] Hekim hekim)
+    public async Task<IActionResult> HekimDuzenle(int id, HekimDuzenleModeli model)
     {
-        if (id != hekim.Id)
-        {
-            return NotFound();
-        }
+        if (id != model.Id) return NotFound();
 
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            try
-            {
-                _context.Update(hekim);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!HekimExists(hekim.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(hekim);
-    }
-
-    // GET: HEKIM/HekimSil
-    public async Task<IActionResult> HekimSil(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
+            await HizmetleriYukle();
+            return View(model);
         }
 
         var hekim = await _context.Hekimler
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (hekim == null)
-        {
-            return NotFound();
-        }
+            .Include(h => h.Hizmetler)
+            .FirstOrDefaultAsync(h => h.Id == id);
+        if (hekim == null) return NotFound();
 
-        return View(hekim);
-    }
+        hekim.AdSoyad = model.AdSoyad;
+        hekim.Uzmanliklar = model.Uzmanliklar;
 
-    // POST: HEKIM/HekimSil
-    [HttpPost, ActionName("HekimSil")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
-    {
-        var hekim = await _context.Hekimler.FindAsync(id);
-        if (hekim != null)
-        {
-            _context.Hekimler.Remove(hekim);
-        }
+        // Artık seçili olmayan hizmetleri sil
+        var silinecekler = hekim.Hizmetler
+            .Where(x => !model.SecilenHizmetIdleri.Contains(x.HizmetId))
+            .ToList();
+        _context.HekimHizmetleri.RemoveRange(silinecekler);
+
+        // Yeni seçilenleri ekle
+        var mevcutIdler = hekim.Hizmetler.Select(x => x.HizmetId).ToList();
+        foreach (var hizmetId in model.SecilenHizmetIdleri.Where(i => !mevcutIdler.Contains(i)))
+            hekim.Hizmetler.Add(new HekimHizmet { HizmetId = hizmetId });
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool HekimExists(int? id)
+    // GET: Hekim/HekimSil/5
+    public async Task<IActionResult> HekimSil(int? id)
     {
-        return _context.Hekimler.Any(e => e.Id == id);
+        if (id == null) return NotFound();
+
+        var hekim = await _context.Hekimler.FirstOrDefaultAsync(m => m.Id == id);
+        if (hekim == null) return NotFound();
+
+        return View(hekim);
+    }
+
+    // POST: Hekim/HekimSil/5
+    [HttpPost, ActionName("HekimSil")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> HekimSilOnay(int id)
+    {
+        var hekim = await _context.Hekimler.FindAsync(id);
+        if (hekim == null) return RedirectToAction(nameof(Index));
+
+        // Randevusu olan hekim silinmesin
+        if (await _context.Randevular.AnyAsync(r => r.HekimId == id))
+        {
+            TempData["Hata"] = "Bu hekimin randevuları olduğu için silinemez.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var kullaniciId = hekim.KullaniciId;
+        _context.Hekimler.Remove(hekim);
+        await _context.SaveChangesAsync();
+
+        // Hekimin giriş hesabını da sil
+        if (kullaniciId != null)
+        {
+            var kullanici = await _kullaniciYoneticisi.FindByIdAsync(kullaniciId);
+            if (kullanici != null)
+                await _kullaniciYoneticisi.DeleteAsync(kullanici);
+        }
+        return RedirectToAction(nameof(Index));
     }
 }

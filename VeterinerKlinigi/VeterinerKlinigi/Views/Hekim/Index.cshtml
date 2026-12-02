@@ -1,65 +1,44 @@
 @model IEnumerable<VeterinerKlinigi.Models.Hekim>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Hekimler";
 }
 
 <h1>Hekimler</h1>
 
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
 <p>
-    <a asp-action="HekimEkle">Yeni hekim ekle</a>
+    <a asp-action="HekimEkle" class="btn btn-primary">Yeni Hekim Ekle</a>
 </p>
-<table class="table">
+
+<table class="table table-striped align-middle">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.AdSoyad)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Uzmanliklar)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.KullaniciId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Kullanici)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Hizmetler)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Musaitlikler)
-            </th>
+            <th>Ad Soyad</th>
+            <th>Uzmanlık Alanları</th>
+            <th>E-posta</th>
+            <th>Verdiği Hizmetler</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.AdSoyad)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Uzmanliklar)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.KullaniciId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Kullanici)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Hizmetler)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Musaitlikler)
-            </td>
-            <td>
-                <a asp-action="HekimDuzenle" asp-route-id="@item.Id">Duzenle</a> |
-                <a asp-action="HekimDetay" asp-route-id="@item.Id">Detay</a> |
-                <a asp-action="HekimSil" asp-route-id="@item.Id">Sil</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AdSoyad</td>
+                <td>@item.Uzmanliklar</td>
+                <td>@item.Kullanici?.Email</td>
+                <td>@string.Join(", ", item.Hizmetler.Select(x => x.Hizmet.Ad))</td>
+                <td class="text-end">
+                    <a asp-action="HekimDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <a asp-action="HekimDetay" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+                    <a asp-action="HekimSil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

@@ -6,16 +6,16 @@ namespace VeterinerKlinigi.Data;
 
 public static class DataSeeding
 {
-    
+
     public const string AdminEposta = "123456789@sakarya.edu.tr";
     public const string AdminParola = "sau";
 
     public static async Task BaslatAsync(IServiceProvider servisler)
     {
         var baglam = servisler.GetRequiredService<UygulamaDbContext>();
-        await baglam.Database.MigrateAsync();   
+        await baglam.Database.MigrateAsync();
 
-      
+
         var rolYoneticisi = servisler.GetRequiredService<RoleManager<IdentityRole>>();
         foreach (var rolAdi in new[] { "Admin", "Veteriner", "Uye" })
         {
@@ -23,7 +23,7 @@ public static class DataSeeding
                 await rolYoneticisi.CreateAsync(new IdentityRole(rolAdi));
         }
 
-      
+
         var kullaniciYoneticisi = servisler.GetRequiredService<UserManager<Kullanici>>();
         var admin = await kullaniciYoneticisi.FindByEmailAsync(AdminEposta);
         if (admin == null)
@@ -40,7 +40,7 @@ public static class DataSeeding
                 await kullaniciYoneticisi.AddToRoleAsync(admin, "Admin");
         }
 
-        
+
         if (!await baglam.Klinikler.AnyAsync())
         {
             baglam.Klinikler.Add(new Klinik
@@ -52,7 +52,7 @@ public static class DataSeeding
             });
         }
 
-       
+
         if (!await baglam.Hizmetler.AnyAsync())
         {
             baglam.Hizmetler.AddRange(
