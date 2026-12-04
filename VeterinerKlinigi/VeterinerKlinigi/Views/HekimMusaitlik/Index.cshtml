@@ -1,0 +1,35 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.HekimMusaitlik>
+@using VeterinerKlinigi.Models
+@{
+    var hekim = (Hekim)ViewBag.Hekim;
+    var gunler = new[] { "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi" };
+    ViewData["Title"] = hekim.AdSoyad + " - Müsaitlik";
+}
+
+<h1>@hekim.AdSoyad - Müsaitlik Saatleri</h1>
+<p>
+    <a asp-action="MusaitlikEkle" asp-route-hekimId="@hekim.Id" class="btn btn-primary">Yeni Saat Aralığı Ekle</a>
+    <a asp-controller="Hekim" asp-action="Index" class="btn btn-secondary">Hekimlere Dön</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Gün</th><th>Başlangıç</th><th>Bitiş</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@gunler[(int)item.Gun]</td>
+                <td>@item.BaslangicSaati.ToString(@"hh\:mm")</td>
+                <td>@item.BitisSaati.ToString(@"hh\:mm")</td>
+                <td class="text-end">
+                    <form asp-action="MusaitlikSil" asp-route-id="@item.Id" method="post"
+                          onsubmit="return confirm('Bu saat aralığı silinsin mi?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

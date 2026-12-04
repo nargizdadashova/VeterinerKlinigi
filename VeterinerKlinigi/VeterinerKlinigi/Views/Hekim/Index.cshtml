@@ -37,6 +37,7 @@
                     <a asp-action="HekimDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
                     <a asp-action="HekimDetay" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
                     <a asp-action="HekimSil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    <a asp-controller="HekimMusaitlik" asp-action="Index" asp-route-hekimId="@item.Id" class="btn btn-sm btn-outline-success">Müsaitlik</a>
                 </td>
             </tr>
         }
