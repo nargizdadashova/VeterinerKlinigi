@@ -1,0 +1,58 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Sil";
+}
+
+<h1>Sil</h1>
+
+<h3>Silmek istediğinize emin misiniz?</h3>
+<div>
+    <h4>VeterinerKlinigi.Models.AsiKaydi</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EvcilHayvanId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EvcilHayvanId)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EvcilHayvan)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EvcilHayvan)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AsiAdi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AsiAdi)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.YapilmaTarihi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.YapilmaTarihi)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SonrakiDozTarihi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SonrakiDozTarihi)
+        </dd>
+    </dl>
+    <form asp-action="AsiSil">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Sil" class="btn btn-danger" /> |
+        <a asp-action="Index">Listeye Dön</a>
+    </form>
+</div>

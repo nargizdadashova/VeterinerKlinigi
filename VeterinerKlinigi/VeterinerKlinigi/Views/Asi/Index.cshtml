@@ -1,0 +1,46 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.AsiKaydi>
+@using VeterinerKlinigi.Models
+@{
+    var hayvan = (EvcilHayvan)ViewBag.Hayvan;
+    ViewData["Title"] = hayvan.Ad + " - Aşı Kayıtları";
+}
+
+<h1>@hayvan.Ad - Aşı Kayıtları</h1>
+<p>
+    <a asp-action="AsiEkle" asp-route-hayvanId="@hayvan.Id" class="btn btn-primary">Yeni Aşı Ekle</a>
+    <a asp-controller="EvcilHayvan" asp-action="Index" class="btn btn-secondary">Hayvanlarıma Dön</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Aşı Adı</th>
+            <th>Yapıldığı Tarih</th>
+            <th>Sonraki Doz</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AsiAdi</td>
+                <td>@item.YapilmaTarihi.ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (item.SonrakiDozTarihi != null)
+                    {
+                        @item.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")
+                        if (item.SonrakiDozTarihi.Value.Date < DateTime.Today)
+                        {
+                            <span class="badge bg-danger">Gecikmiş</span>
+                        }
+                    }
+                </td>
+                <td class="text-end">
+                    <a asp-action="AsiDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <a asp-action="AsiSil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

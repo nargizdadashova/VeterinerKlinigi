@@ -1,0 +1,39 @@
+﻿@model VeterinerKlinigi.Models.GorunumModelleri.AsiFormModeli
+@{
+    ViewData["Title"] = "Aşı Düzenle";
+}
+
+<h1>Aşı Düzenle</h1>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="AsiDuzenle">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="EvcilHayvanId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="AsiAdi" class="form-label"></label>
+                <input asp-for="AsiAdi" class="form-control" />
+                <span asp-validation-for="AsiAdi" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="YapilmaTarihi" class="form-label"></label>
+                <input asp-for="YapilmaTarihi" class="form-control" type="date" />
+                <span asp-validation-for="YapilmaTarihi" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SonrakiDozTarihi" class="form-label"></label>
+                <input asp-for="SonrakiDozTarihi" class="form-control" type="date" />
+                <span asp-validation-for="SonrakiDozTarihi" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" asp-route-hayvanId="@Model.EvcilHayvanId" class="btn btn-secondary">Listeye Dön</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
