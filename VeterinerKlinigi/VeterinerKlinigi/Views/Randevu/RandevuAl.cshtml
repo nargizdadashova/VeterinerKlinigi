@@ -1,0 +1,82 @@
+﻿@model VeterinerKlinigi.Models.GorunumModelleri.RandevuAlModeli
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Randevu Al"; }
+
+<h1>Randevu Al</h1>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (((SelectList)ViewBag.Hayvanlar).Count() == 0)
+{
+    <div class="alert alert-info">
+        Randevu alabilmek için önce bir evcil hayvan eklemelisiniz.
+        <a asp-controller="EvcilHayvan" asp-action="HayvanEkle">Hayvan ekle</a>
+    </div>
+}
+else
+{
+    <form method="get" asp-action="RandevuAl" class="row g-3 mb-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-md-3">
+            <label asp-for="EvcilHayvanId" class="form-label"></label>
+            <select asp-for="EvcilHayvanId" asp-items="(SelectList)ViewBag.Hayvanlar" class="form-select" required>
+                <option value="">Seçiniz</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" asp-items="(SelectList)ViewBag.Hizmetler" class="form-select" required>
+                <option value="">Seçiniz</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input name="tarih" type="date" class="form-control" required
+                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   value="@(Model.Tarih?.ToString("yyyy-MM-dd"))" />
+            <span asp-validation-for="Tarih" class="text-danger"></span>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Uygun Saatleri Göster</button>
+        </div>
+    </form>
+
+    @if (Model.UygunSaatler != null)
+    {
+        @if (Model.UygunSaatler.Count == 0)
+        {
+            <div class="alert alert-warning">Seçtiğiniz gün ve hizmet için uygun saat bulunamadı. Başka bir gün deneyin.</div>
+        }
+        else
+        {
+            <h4>@Model.Tarih!.Value.ToString("dd.MM.yyyy") için uygun saatler</h4>
+            <div class="row">
+                @foreach (var grup in Model.UygunSaatler.GroupBy(s => s.HekimAdSoyad))
+                {
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-header"><strong>@grup.Key</strong></div>
+                            <div class="card-body">
+                                @foreach (var saat in grup)
+                                {
+                                    <form asp-action="RandevuOlustur" method="post" class="d-inline">
+                                        <input type="hidden" name="evcilHayvanId" value="@Model.EvcilHayvanId" />
+                                        <input type="hidden" name="hizmetId" value="@Model.HizmetId" />
+                                        <input type="hidden" name="hekimId" value="@saat.HekimId" />
+                                        <input type="hidden" name="baslangic" value="@saat.Baslangic.ToString("yyyy-MM-ddTHH:mm")" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm mb-1">
+                                            @saat.Baslangic.ToString("HH:mm") - @saat.Bitis.ToString("HH:mm")
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+}

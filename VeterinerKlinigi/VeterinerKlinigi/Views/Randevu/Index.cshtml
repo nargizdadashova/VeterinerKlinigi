@@ -1,0 +1,53 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+@using VeterinerKlinigi.Models
+@{ ViewData["Title"] = "Randevularım"; }
+
+<h1>Randevularım</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+
+<p><a asp-action="RandevuAl" class="btn btn-primary">Yeni Randevu Al</a></p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Hayvan</th>
+            <th>Hizmet</th>
+            <th>Hekim</th>
+            <th>Süre</th>
+            <th>Ücret</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var durumYazi = item.Durum switch
+            {
+                RandevuDurumu.Onaylandi => "Onaylandı",
+                RandevuDurumu.Tamamlandi => "Tamamlandı",
+                _ => item.Durum.ToString()
+            };
+            var durumRenk = item.Durum switch
+            {
+                RandevuDurumu.Onaylandi => "bg-success",
+                RandevuDurumu.Reddedildi => "bg-danger",
+                RandevuDurumu.Tamamlandi => "bg-secondary",
+                _ => "bg-warning text-dark"
+            };
+            <tr>
+                <td>@item.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.EvcilHayvan.Ad</td>
+                <td>@item.Hizmet.Ad</td>
+                <td>@item.Hekim.AdSoyad</td>
+                <td>@item.SureDakika dk</td>
+                <td>@item.Ucret.ToString("N2") ₺</td>
+                <td><span class="badge @durumRenk">@durumYazi</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
