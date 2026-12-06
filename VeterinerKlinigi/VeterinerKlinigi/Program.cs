@@ -34,6 +34,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ReturnUrlParameter = "donusAdresi";
 });
 
+builder.Services.AddScoped<VeterinerKlinigi.Servisler.IRandevuServisi, VeterinerKlinigi.Servisler.RandevuServisi>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
