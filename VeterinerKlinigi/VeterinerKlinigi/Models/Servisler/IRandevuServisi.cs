@@ -26,4 +26,6 @@ public interface IRandevuServisi
 
     // Randevuyu onaylar veya reddeder (admin ya da randevunun hekimi)
     Task<IslemSonucu> DurumDegistirAsync(int randevuId, RandevuDurumu yeniDurum, string islemYapanId, bool adminMi);
+    // Onaylı randevuya muayene notu girer ve randevuyu "Tamamlandı" yapar
+    Task<IslemSonucu> TamamlaAsync(int randevuId, string hekimKullaniciId, string muayeneNotu);
 }

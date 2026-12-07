@@ -172,4 +172,28 @@ public class RandevuServisi : IRandevuServisi
         await _context.SaveChangesAsync();
         return IslemSonucu.Basari(randevu);
     }
+
+    public async Task<IslemSonucu> TamamlaAsync(int randevuId, string hekimKullaniciId, string muayeneNotu)
+    {
+        if (string.IsNullOrWhiteSpace(muayeneNotu))
+            return IslemSonucu.Basarisiz("Muayene notu boş olamaz.");
+
+        var randevu = await _context.Randevular
+            .Include(r => r.Hekim)
+            .FirstOrDefaultAsync(r => r.Id == randevuId);
+        if (randevu == null)
+            return IslemSonucu.Basarisiz("Randevu bulunamadı.");
+
+        // Sadece randevunun kendi hekimi not girebilir
+        if (randevu.Hekim.KullaniciId != hekimKullaniciId)
+            return IslemSonucu.Basarisiz("Bu randevuya muayene notu girme yetkiniz yok.");
+
+        if (randevu.Durum != RandevuDurumu.Onaylandi)
+            return IslemSonucu.Basarisiz("Muayene notu yalnızca onaylanmış randevulara girilebilir.");
+
+        randevu.MuayeneNotu = muayeneNotu.Trim();
+        randevu.Durum = RandevuDurumu.Tamamlandi;
+        await _context.SaveChangesAsync();
+        return IslemSonucu.Basari(randevu);
+    }
 }

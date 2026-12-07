@@ -1,0 +1,73 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+@using VeterinerKlinigi.Models
+@{ ViewData["Title"] = "Randevu Yönetimi"; }
+
+<h1>Randevu Yönetimi</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Hayvan (Sahibi)</th>
+            <th>Hizmet</th>
+            <th>Hekim</th>
+            <th>Süre / Ücret</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var durumYazi = item.Durum switch
+            {
+                RandevuDurumu.Onaylandi => "Onaylandı",
+                RandevuDurumu.Tamamlandi => "Tamamlandı",
+                _ => item.Durum.ToString()
+            };
+            var durumRenk = item.Durum switch
+            {
+                RandevuDurumu.Onaylandi => "bg-success",
+                RandevuDurumu.Reddedildi => "bg-danger",
+                RandevuDurumu.Tamamlandi => "bg-secondary",
+                _ => "bg-warning text-dark"
+            };
+            <tr>
+                <td>@item.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.EvcilHayvan.Ad (@item.EvcilHayvan.Sahip.AdSoyad)</td>
+                <td>@item.Hizmet.Ad</td>
+                <td>@item.Hekim.AdSoyad</td>
+                <td>@item.SureDakika dk / @item.Ucret.ToString("N2") ₺</td>
+                <td><span class="badge @durumRenk">@durumYazi</span></td>
+                <td>
+                    @if (item.Durum == RandevuDurumu.Bekliyor)
+                    {
+                        <form asp-action="Onayla" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+                        <form asp-action="Reddet" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                        </form>
+                    }
+                    @if (item.Durum == RandevuDurumu.Onaylandi && User.IsInRole("Veteriner"))
+                    {
+                        <a asp-action="MuayeneNotu" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Muayene Notu Gir</a>
+                    }
+                    @if (item.Durum == RandevuDurumu.Tamamlandi)
+                    {
+                        <small class="text-muted">@item.MuayeneNotu</small>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+﻿@model VeterinerKlinigi.Models.GorunumModelleri.MuayeneNotuModeli
+@using VeterinerKlinigi.Models
+@{
+    var randevu = (Randevu)ViewBag.Randevu;
+    ViewData["Title"] = "Muayene Notu";
+}
+
+<h1>Muayene Notu</h1>
+<p>
+    <strong>@randevu.EvcilHayvan.Ad</strong> - @randevu.Hizmet.Ad -
+    @randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+</p>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="MuayeneNotu">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Not" class="form-label"></label>
+                <textarea asp-for="Not" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Not" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet ve Tamamla</button>
+            <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
