@@ -32,9 +32,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
     options.ReturnUrlParameter = "donusAdresi";
+    options.Events.OnRedirectToLogin = ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api"))
+            ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        else
+            ctx.Response.Redirect(ctx.RedirectUri);
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api"))
+            ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+        else
+            ctx.Response.Redirect(ctx.RedirectUri);
+        return Task.CompletedTask;
+    };
 });
 
 builder.Services.AddScoped<VeterinerKlinigi.Servisler.IRandevuServisi, VeterinerKlinigi.Servisler.RandevuServisi>();
+builder.Services.AddScoped<VeterinerKlinigi.Servisler.IAsiServisi, VeterinerKlinigi.Servisler.AsiServisi>();
 
 builder.Services.AddControllersWithViews();
 
