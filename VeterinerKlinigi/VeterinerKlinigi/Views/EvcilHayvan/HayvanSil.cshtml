@@ -90,9 +90,14 @@
             @Html.DisplayFor(model => model.Randevular)
         </dd>
     </dl>
-    <form asp-action="HayvanSil">
+    <!--<form asp-action="HayvanSil">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+        <input type="submit" value="Sil" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+    </form>-->
+    <form asp-action="HayvanSil" onsubmit="return confirm('@Model.Ad isimli evcil hayvanı silmek istediğinize emin misiniz?');">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Sil" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
     </form>
 </div>

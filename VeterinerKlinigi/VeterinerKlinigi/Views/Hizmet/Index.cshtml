@@ -7,7 +7,7 @@
 <h1>Hizmetler</h1>
 
 <p>
-    <a asp-action="HizmetEkle">Yeni Hizmet Ekle</a>
+    <a asp-action="HizmetEkle" class="btn btn-primary">Yeni Hizmet Ekle</a>
 </p>
 <table class="table">
     <thead>
@@ -43,9 +43,9 @@
                 @Html.DisplayFor(model => item.Hekimler)
             </td>
             <td>
-                <a asp-action="HizmetDuzenle" asp-route-id="@item.Id">Düzenle</a> |
-                <a asp-action="HizmetDetayi" asp-route-id="@item.Id">Detaylar</a> |
-                <a asp-action="HizmetSil" asp-route-id="@item.Id">Sil</a>
+                    <a asp-action="HizmetDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a> 
+                    <a asp-action="HizmetDetayi" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detaylar</a>
+                    <a asp-action="HizmetSil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
             </td>
         </tr>
 }

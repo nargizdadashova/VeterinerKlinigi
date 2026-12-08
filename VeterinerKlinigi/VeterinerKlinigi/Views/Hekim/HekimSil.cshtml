@@ -58,9 +58,9 @@
             @Html.DisplayFor(model => model.Musaitlikler)
         </dd>
     </dl>
-    <form asp-action="HekimSil">
+    <form asp-action="HekimSil" onsubmit="return confirm('@Model.AdSoyad isimli hekimi silmek istediğinize emin misiniz?');">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="sil" class="btn btn-danger" /> |
-        <a asp-action="Index">Listeye geri don</a>
+        <input type="submit" value="sil" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
     </form>
 </div>
