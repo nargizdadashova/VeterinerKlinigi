@@ -1,0 +1,40 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Hekim>
+
+@{
+    ViewData["Title"] = "Uzman Hekimlerimiz";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4 text-center">Uzman Hekimlerimiz</h2>
+    <div class="row g-4">
+        @foreach (var hekim in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@hekim.AdSoyad</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@hekim.Uzmanliklar</h6>
+                        <hr />
+                        <p class="mb-1 fw-bold">Verdiği Hizmetler:</p>
+                        @if (hekim.Hizmetler != null && hekim.Hizmetler.Any())
+                        {
+                            <ul class="mb-0">
+                                @foreach (var hh in hekim.Hizmetler)
+                                {
+                                    <li>@hh.Hizmet.Ad</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Hizmet bilgisi girilmemiş.</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="text-center mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Ana Sayfaya Dön</a>
+    </div>
+</div>
