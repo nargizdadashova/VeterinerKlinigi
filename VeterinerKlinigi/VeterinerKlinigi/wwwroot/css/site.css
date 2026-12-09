@@ -29,3 +29,245 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* ===== Pati Veteriner Kliniği: klasik tema (açık yeşil + altın + gümüş) ===== */
+:root {
+    --yesil-acik: #BFE3C8;
+    --yesil-pastel: #EEF7F0;
+    --yesil-buton: #2F6B45;
+    --yesil-koyu: #234F34;
+    --altin: #B8923A;
+    --altin-acik: #E6D3A0;
+    --altin-koyu: #7A5C12;
+    --gumus: #C9CED2;
+    --gumus-acik: #F2F3F4;
+    --fildisi: #FBF8F1;
+    --metin: #2B3A30;
+    --font-baslik: "Quincy CF", "Playfair Display", Georgia, serif;
+    --font-metin: "Lora", Georgia, "Times New Roman", serif;
+    --bs-body-font-family: var(--font-metin);
+    --bs-body-color: var(--metin);
+    --bs-link-color: var(--yesil-buton);
+    --bs-link-hover-color: var(--altin-koyu);
+    --bs-border-radius: .35rem;
+}
+
+body {
+    font-family: var(--font-metin);
+    color: var(--metin);
+    background: radial-gradient(circle at 15% 0%, #F1F8F3 0%, transparent 45%), radial-gradient(circle at 90% 100%, #F4F0E3 0%, transparent 45%), var(--fildisi);
+    background-attachment: fixed;
+}
+
+/* --- Başlıklar: Quincy (yoksa Playfair Display) --- */
+h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5,
+.navbar-brand, .card-title {
+    font-family: var(--font-baslik);
+    color: var(--yesil-koyu);
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+h1 {
+    margin-bottom: 1.25rem;
+}
+
+    h1::after { /* başlığın altında ince altın süs çizgisi */
+        content: "";
+        display: block;
+        width: 90px;
+        height: 2px;
+        margin-top: .6rem;
+        background: linear-gradient(90deg, var(--altin), transparent);
+    }
+
+.hero h1::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Menü çubuğu --- */
+.navbar-vet {
+    background: linear-gradient(180deg, #E7F4EA, var(--yesil-acik));
+    border-bottom: 4px double var(--altin);
+    box-shadow: 0 2px 10px rgba(35, 79, 52, .12);
+}
+
+    .navbar-vet .navbar-brand {
+        color: var(--yesil-koyu);
+        font-size: 1.35rem;
+    }
+
+.navbar .nav-link,
+.navbar .btn-link.nav-link {
+    color: var(--yesil-koyu) !important;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+    .navbar .nav-link:hover,
+    .navbar .btn-link.nav-link:hover {
+        color: var(--altin-koyu) !important;
+        text-decoration: underline;
+        text-decoration-color: var(--altin);
+        text-underline-offset: 7px;
+    }
+
+/* --- Ana içerik paneli: ince altın iç çerçeve --- */
+main[role="main"] {
+    background: #FFFEFB;
+    border: 1px solid var(--gumus);
+    border-radius: .5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 6px 18px rgba(35, 79, 52, .08);
+    outline: 1px solid var(--altin-acik);
+    outline-offset: -10px;
+}
+
+/* --- Düğmeler --- */
+.btn {
+    font-family: var(--font-metin);
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--yesil-buton);
+    --bs-btn-border-color: var(--yesil-buton);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--yesil-koyu);
+    --bs-btn-hover-border-color: var(--altin);
+    --bs-btn-active-bg: #1B3F29;
+    --bs-btn-active-border-color: var(--altin);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--metin);
+    --bs-btn-bg: var(--gumus);
+    --bs-btn-border-color: #B3BAC0;
+    --bs-btn-hover-color: var(--metin);
+    --bs-btn-hover-bg: #B3BAC0;
+    --bs-btn-hover-border-color: var(--altin);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--yesil-buton);
+    --bs-btn-border-color: var(--yesil-buton);
+    --bs-btn-hover-bg: var(--yesil-buton);
+    --bs-btn-hover-border-color: var(--yesil-buton);
+}
+
+.btn-outline-success { /* "Aşılar", "Müsaitlik": altın */
+    --bs-btn-color: var(--altin-koyu);
+    --bs-btn-border-color: var(--altin);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--altin);
+    --bs-btn-hover-border-color: var(--altin);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #55626A;
+    --bs-btn-border-color: var(--gumus);
+    --bs-btn-hover-color: var(--metin);
+    --bs-btn-hover-bg: var(--gumus);
+    --bs-btn-hover-border-color: var(--gumus);
+}
+
+/* --- Odak halkası --- */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--yesil-buton);
+    box-shadow: 0 0 0 .2rem rgba(184, 146, 58, .35);
+}
+
+.form-check-input:checked {
+    background-color: var(--yesil-buton);
+    border-color: var(--yesil-buton);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--yesil-koyu);
+}
+
+.form-control, .form-select {
+    background-color: #FFFEFB;
+    border-color: var(--gumus);
+}
+
+/* --- Tablolar --- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: var(--yesil-pastel);
+    --bs-table-hover-bg: #F8F1DA;
+    border-color: var(--gumus);
+}
+
+    .table thead th {
+        background: var(--gumus-acik);
+        color: var(--yesil-koyu);
+        border-bottom: 2px solid var(--altin);
+        font-size: .8rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+/* --- Kartlar --- */
+.card {
+    background: #FFFEFB;
+    border-color: var(--gumus);
+    border-radius: .5rem;
+}
+
+.card-header {
+    background: var(--yesil-pastel);
+    border-bottom: 2px solid var(--altin-acik);
+    color: var(--yesil-koyu);
+    font-family: var(--font-baslik);
+}
+
+/* --- Uyarılar --- */
+.alert-success {
+    background: var(--yesil-pastel);
+    border-color: var(--yesil-acik);
+    color: var(--yesil-koyu);
+}
+
+.alert-info {
+    background: var(--gumus-acik);
+    border-color: var(--gumus);
+    color: var(--metin);
+}
+
+/* --- Alt bilgi --- */
+.footer {
+    background: var(--gumus-acik);
+    border-top: 4px double var(--altin) !important;
+    color: #4A5A50;
+}
+
+/* --- Ana sayfa --- */
+.hero {
+    padding: 3.5rem 1.5rem;
+    border: 4px double var(--altin);
+    border-radius: .5rem;
+    background: linear-gradient(160deg, var(--yesil-pastel), #FFFEFB 55%, #F6F1E1);
+}
+
+.hero-ust {
+    font-family: var(--font-baslik);
+    font-style: italic;
+    color: var(--altin-koyu);
+    letter-spacing: .12em;
+    margin-bottom: .25rem;
+}
+
+.ozellik-karti {
+    border-top: 3px solid var(--altin);
+    height: 100%;
+}
