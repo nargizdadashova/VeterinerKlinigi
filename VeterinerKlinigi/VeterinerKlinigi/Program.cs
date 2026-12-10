@@ -2,6 +2,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +57,35 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<VeterinerKlinigi.Servisler.IRandevuServisi, VeterinerKlinigi.Servisler.RandevuServisi>();
 builder.Services.AddScoped<VeterinerKlinigi.Servisler.IAsiServisi, VeterinerKlinigi.Servisler.AsiServisi>();
+// JWT imza anahtarı: user-secrets'ta "Jwt:Anahtar" varsa onu kullanır (en az 32 karakter),
+// yoksa uygulama her başladığında rastgele bir anahtar üretir. Anahtar depoya KONMAZ.
+var jwtAnahtari = builder.Configuration["Jwt:Anahtar"];
+var anahtarBaytlari = !string.IsNullOrEmpty(jwtAnahtari)
+    ? Encoding.UTF8.GetBytes(jwtAnahtari)
+    : RandomNumberGenerator.GetBytes(32);
+var imzaAnahtari = new SymmetricSecurityKey(anahtarBaytlari);
+builder.Services.AddSingleton(imzaAnahtari);
+
+builder.Services.AddAuthentication()
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = "VeterinerKlinigi",
+            ValidateAudience = true,
+            ValidAudience = "VeterinerKlinigiMcp",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = imzaAnahtari
+        };
+    });
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    .WithToolsFromAssembly();
 
 builder.Services.AddControllersWithViews();
 
@@ -81,6 +115,12 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+// MCP ucu: sadece geçerli jetonu olan "Uye" rolündeki kullanıcılar
+app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
+{
+    AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+    Roles = "Uye"
+});
 
 using (var kapsam = app.Services.CreateScope())
 {
