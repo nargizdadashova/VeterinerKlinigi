@@ -28,3 +28,12 @@ public class RandevuOlusturDto
 
     public DateTime Baslangic { get; set; }
 }
+
+public class JetonIstegiDto
+{
+    [Required(ErrorMessage = "E-posta zorunludur.")]
+    public string Eposta { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Parola zorunludur.")]
+    public string Parola { get; set; } = string.Empty;
+}
