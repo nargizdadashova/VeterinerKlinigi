@@ -115,7 +115,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-// MCP ucu: sadece geçerli jetonu olan "Uye" rolündeki kullanıcılar
+// MCP ucu: sadece geçerli jetonu olan "Uye" rolündeki kullanıcılar...
 app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
 {
     AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
