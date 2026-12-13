@@ -83,7 +83,7 @@ public class HekimController : Controller
             return View(model);
         }
 
-        // 2) Veteriner rolünü ver
+        // 2) Veteriner rolünü ver...
         await _kullaniciYoneticisi.AddToRoleAsync(kullanici, "Veteriner");
 
         // 3) Hekim kaydını oluştur ve hesaba bağla
