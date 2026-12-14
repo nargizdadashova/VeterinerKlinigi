@@ -33,7 +33,7 @@ public class HekimlerApiController : ControllerBase
     }
 
     // GET api/hekimler/uygun?hizmetId=1&tarih=2026-12-08
-    // → belirli tarihte, seçilen hizmet için uygun hekimler ve saatleri
+    //  belirli tarihte, seçilen hizmet için uygun hekimler ve saatleri
     [HttpGet("uygun")]
     public async Task<ActionResult<List<UygunHekimDto>>> UygunHekimler(
         [FromQuery] int hizmetId, [FromQuery] DateTime? tarih)
