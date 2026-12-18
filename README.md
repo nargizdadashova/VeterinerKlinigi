@@ -264,12 +264,13 @@ Accept: application/json
     "durum": "Bekliyor"
   }
 ]
-![Hekimler](./VeterinerKlinigi/VeterinerKlinigi/images/hekimlerapi.png)
+
 
 ```
 
----
 
+---
+![Hekimler](./VeterinerKlinigi/VeterinerKlinigi/images/hekimlerapi.png)
 ## MCP Araçları ve İstemci Çağrıları
 
 `Models/Mcp/VeterinerAracları.cs` sınıfı üzerinden yayınlanan başlıca MCP araçları ve ekran görüntülerinde doğrulanan kullanım senaryoları:
