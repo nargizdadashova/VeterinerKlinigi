@@ -16,14 +16,14 @@ public class HayvanlarApiController : ControllerBase
         _asiServisi = asiServisi;
     }
 
-    // GET api/hayvanlar/1/asilar  → aşı geçmişi ve yaklaşan aşılar
+    //aşı geçmişi ve yaklaşan aşılar
     [HttpGet("{id:int}/asilar")]
     public async Task<ActionResult<AsiTakvimiDto>> AsiTakvimi(int id)
     {
         var sahipId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
         var sonuc = await _asiServisi.AsiTakvimiGetirAsync(sahipId, id);
         if (sonuc == null)
-            return NotFound(new { hata = "Evcil hayvan bulunamadı." });   // başkasının hayvanı da 404
+            return NotFound(new { hata = "Evcil hayvan bulunamadı." });   // başkasının hayvanında da 404 hatsı verrir
         return Ok(sonuc);
     }
 }

@@ -15,13 +15,13 @@ public class HizmetController : Controller
         _context = context;
     }
 
-    // GET: HIZMET
+    // hizmet sayfası
     public async Task<IActionResult> Index()    
     {
         return View(await _context.Hizmetler.ToListAsync());
     }
 
-    // GET: HIZMET/HizmetDetayi
+    // hizmet  detayları
     public async Task<IActionResult> HizmetDetayi(int? id)
     {
         if (id == null)
@@ -39,15 +39,14 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMET/HizmetEkle
+    
     public IActionResult HizmetEkle()
     {
         return View();
     }
 
-    // POST: HIZMET/HizmetEkle
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // hizmet ekleme
+    
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HizmetEkle([Bind("Id,Ad,SureDakika,Ucret,Hekimler")] Hizmet hizmet)
@@ -61,7 +60,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMET/HizmetDuzenle
+ 
     public async Task<IActionResult> HizmetDuzenle(int? id)
     {
         if (id == null)
@@ -77,9 +76,8 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // POST: HIZMET/HizmetDuzenle
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+   // hizmeyt düzenleme
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HizmetDuzenle(int? id, [Bind("Id,Ad,SureDakika,Ucret,Hekimler")] Hizmet hizmet)
@@ -112,7 +110,6 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMET/HizmetSil
     public async Task<IActionResult> HizmetSil(int? id)
     {
         if (id == null)
@@ -130,7 +127,7 @@ public class HizmetController : Controller
         return View(hizmet);
     }
 
-    // POST: HIZMET/HizmetSil
+    // hizmet silme
     [HttpPost, ActionName("HizmetSil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)

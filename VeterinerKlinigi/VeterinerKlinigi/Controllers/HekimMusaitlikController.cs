@@ -16,7 +16,7 @@ public class HekimMusaitlikController : Controller
         _context = context;
     }
 
-    // Açılır listede Türkçe gün adları göstermek için
+    
     private void GunleriYukle()
     {
         ViewBag.Gunler = new SelectList(new[]
@@ -31,7 +31,7 @@ public class HekimMusaitlikController : Controller
         }, "Deger", "Ad");
     }
 
-    // GET: HekimMusaitlik?hekimId=2
+    
     public async Task<IActionResult> Index(int hekimId)
     {
         var hekim = await _context.Hekimler.FirstOrDefaultAsync(h => h.Id == hekimId);
@@ -46,7 +46,7 @@ public class HekimMusaitlikController : Controller
         return View(liste);
     }
 
-    // GET: HekimMusaitlik/MusaitlikEkle?hekimId=2
+    
     public async Task<IActionResult> MusaitlikEkle(int hekimId)
     {
         var hekim = await _context.Hekimler.FirstOrDefaultAsync(h => h.Id == hekimId);
@@ -57,7 +57,7 @@ public class HekimMusaitlikController : Controller
         return View(new MusaitlikFormModeli { HekimId = hekimId });
     }
 
-    // POST: HekimMusaitlik/MusaitlikEkle
+    // hekim müsaitlik ekleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> MusaitlikEkle(MusaitlikFormModeli model)
@@ -106,7 +106,7 @@ public class HekimMusaitlikController : Controller
         return RedirectToAction(nameof(Index), new { hekimId = model.HekimId });
     }
 
-    // POST: HekimMusaitlik/MusaitlikSil/4
+    // hekim müsaitlik silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> MusaitlikSil(int id)

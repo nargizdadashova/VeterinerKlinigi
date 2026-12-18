@@ -22,12 +22,12 @@ public class RandevularApiController : ControllerBase
 
     private string GirisYapanId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // GET api/randevular/5
+    
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RandevuDto>> Getir(int id)
     {
         var dto = await _context.Randevular
-            .Where(r => r.Id == id && r.EvcilHayvan.SahipId == GirisYapanId)   // sadece kendi randevusu
+            .Where(r => r.Id == id && r.EvcilHayvan.SahipId == GirisYapanId)   // sadece kendi hayvanınkını getirirr
             .Select(r => new RandevuDto(r.Id, r.EvcilHayvan.Ad, r.Hizmet.Ad, r.Hekim.AdSoyad,
                                         r.BaslangicZamani, r.SureDakika, r.Ucret, r.Durum.ToString()))
             .FirstOrDefaultAsync();
@@ -35,7 +35,7 @@ public class RandevularApiController : ControllerBase
         return Ok(dto);
     }
 
-    // POST api/randevular   → "Bekliyor" durumunda randevu oluşturur
+    // "Bekliyor" durumunda randevu oluşturur
     [HttpPost]
     public async Task<ActionResult<RandevuDto>> Olustur(RandevuOlusturDto istek)
     {
@@ -52,6 +52,6 @@ public class RandevularApiController : ControllerBase
                                         r.BaslangicZamani, r.SureDakika, r.Ucret, r.Durum.ToString()))
             .FirstAsync();
 
-        return CreatedAtAction(nameof(Getir), new { id = yeniId }, dto);   // 201 Created
+        return CreatedAtAction(nameof(Getir), new { id = yeniId }, dto);  
     }
 }

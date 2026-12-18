@@ -39,7 +39,7 @@ public class HesapController : Controller
             return View(model);
         }
 
-        // Kayıt olan herkes "Uye" (hayvan sahibi) olur
+        // Kayıt olan herkes "Uye"  olur
         await _kullaniciYoneticisi.AddToRoleAsync(kullanici, "Uye");
         await _girisYoneticisi.SignInAsync(kullanici, isPersistent: false);
         return RedirectToAction("Index", "EvcilHayvan");

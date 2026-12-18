@@ -26,7 +26,7 @@ public class VeterinerAraclari
         _httpContextAccessor = httpContextAccessor;
     }
 
-    // Kullanıcı JETONDAN gelir. Hiçbir araç "sahip id" parametresi almaz.
+    
     private string? GirisYapanId =>
         _httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -92,8 +92,7 @@ public class VeterinerAraclari
     }
 
     [McpServerTool(Name = "asi_takvimi"),
-     Description("Kullanıcının evcil hayvanının geçmiş ve yaklaşan aşılarını döner. " +
-                 "Örnek soru: 'Pamuk'un bir sonraki aşısı ne zaman?'")]
+     Description("Kullanıcının evcil hayvanının geçmiş ve yaklaşan aşılarını döner. ")]
     public async Task<string> AsiTakvimi([Description("Evcil hayvanın adı")] string hayvanAdi)
     {
         var sahipId = GirisYapanId;
@@ -119,8 +118,8 @@ public class VeterinerAraclari
     }
 
     [McpServerTool(Name = "randevu_olustur"),
-     Description("Kullanıcı adına 'Bekliyor' durumunda randevu oluşturur. Çakışma veya uygunsuzluk varsa " +
-                 "nedenini açıklar. hizmetId ve hekimId değerleri için önce uygun_saatler aracını kullanın.")]
+     Description("Kullanıcı adına 'Bekliyor' durumunda randevu oluşturur. Çakışma veya uygunsuzluk varsa nedenini açıklar " +
+                 " hizmetId ve hekimId değerleri için önce uygun_saatler aracını kullanın.")]
     public async Task<string> RandevuOlustur(
         [Description("Evcil hayvanın adı")] string hayvanAdi,
         [Description("Hizmetin id değeri")] int hizmetId,
@@ -133,7 +132,7 @@ public class VeterinerAraclari
         if (!DateTime.TryParseExact(baslangic, "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var zaman))
             return "Başlangıç zamanı geçersiz. yyyy-MM-dd HH:mm biçiminde yazın (örn. 2026-12-08 10:00).";
 
-        // Hayvan, SADECE bu kullanıcının hayvanları arasından bulunur
+        // Hayvan,sadeve bu kullanıcının hayvanları arasından bulunur
         var ad = hayvanAdi.Trim().ToLower();
         var hayvan = await _context.EvcilHayvanlar
             .Where(h => h.SahipId == sahipId && h.Ad.ToLower() == ad)

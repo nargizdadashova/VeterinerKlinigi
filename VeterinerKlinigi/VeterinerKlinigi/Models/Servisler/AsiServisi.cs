@@ -53,10 +53,10 @@ public class AsiServisi : IAsiServisi
         static AsiDto Donustur(Models.AsiKaydi a) =>
             new(a.Id, a.AsiAdi, a.YapilmaTarihi, a.SonrakiDozTarihi);
 
-        // Geçmiş: yapılmış tüm aşılar (en yeni üstte)
+        // yapılmış tüm aşılar 
         var gecmis = asilar.OrderByDescending(a => a.YapilmaTarihi).Select(Donustur).ToList();
 
-        // Yaklaşan: sonraki doz tarihi bugün veya ilerisinde olanlar (en yakın üstte)
+        //  sonraki doz tarihi bugün veya ilerisinde olan aşılar
         var yaklasan = asilar
             .Where(a => a.SonrakiDozTarihi != null && a.SonrakiDozTarihi.Value.Date >= bugun)
             .OrderBy(a => a.SonrakiDozTarihi)

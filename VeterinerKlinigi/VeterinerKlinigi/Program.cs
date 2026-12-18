@@ -57,8 +57,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<VeterinerKlinigi.Servisler.IRandevuServisi, VeterinerKlinigi.Servisler.RandevuServisi>();
 builder.Services.AddScoped<VeterinerKlinigi.Servisler.IAsiServisi, VeterinerKlinigi.Servisler.AsiServisi>();
-// JWT imza anahtarı: user-secrets'ta "Jwt:Anahtar" varsa onu kullanır (en az 32 karakter),
-// yoksa uygulama her başladığında rastgele bir anahtar üretir. Anahtar depoya KONMAZ.
+// JWT imza anahtarı: user-secrets'ta "Jwt:Anahtar" varsa onu kullanır ,
+// yoksa uygulama her başladığında rastgele bir anahtar üretir. Anahtar depoya konmaz
 var jwtAnahtari = builder.Configuration["Jwt:Anahtar"];
 var anahtarBaytlari = !string.IsNullOrEmpty(jwtAnahtari)
     ? Encoding.UTF8.GetBytes(jwtAnahtari)
@@ -115,7 +115,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-// MCP ucu: sadece geçerli jetonu olan "Uye" rolündeki kullanıcılar...
+// sadece geçerli jetonu olan "Uye" rolündeki kullanıcılar
 app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
 {
     AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,

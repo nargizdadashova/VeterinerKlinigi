@@ -16,20 +16,20 @@ public class EvcilHayvanController : Controller
         _context = context;
     }
 
-    // Giriş yapan kullanıcının Id'si (çerezdeki kimlikten gelir, kullanıcı değiştiremez)
+    // Giriş yapan kullanıcının Id'si 
     private string GirisYapanId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // BÜTÜN sorgular buradan geçer: sadece kendi hayvanları
+    //  sadece kendi hayvanlarıyla işlem yapılır
     private IQueryable<EvcilHayvan> BenimHayvanlarim =>
         _context.EvcilHayvanlar.Where(h => h.SahipId == GirisYapanId);
 
-    // GET: EvcilHayvan
+    // EvcilHayvanlar sayfası
     public async Task<IActionResult> Index()
     {
         return View(await BenimHayvanlarim.OrderBy(h => h.Ad).ToListAsync());
     }
 
-    // GET: EvcilHayvan/HayvanDetay/5
+    //hayvan detayları
     public async Task<IActionResult> HayvanDetay(int? id)
     {
         if (id == null) return NotFound();
@@ -37,15 +37,15 @@ public class EvcilHayvanController : Controller
         var hayvan = await BenimHayvanlarim
             .Include(h => h.Asilar)
             .FirstOrDefaultAsync(h => h.Id == id);
-        if (hayvan == null) return NotFound();   // başkasının hayvanı da buraya düşer
+        if (hayvan == null) return NotFound();   
 
         return View(hayvan);
     }
 
-    // GET: EvcilHayvan/HayvanEkle
+    // 
     public IActionResult HayvanEkle() => View(new HayvanFormModeli());
 
-    // POST: EvcilHayvan/HayvanEkle
+    // hayvan ekleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HayvanEkle(HayvanFormModeli model)
@@ -57,7 +57,7 @@ public class EvcilHayvanController : Controller
 
         var hayvan = new EvcilHayvan
         {
-            SahipId = GirisYapanId,              // sahibi SUNUCU belirler
+            SahipId = GirisYapanId,              
             Ad = model.Ad,
             Tur = model.Tur,
             Irk = model.Irk,
@@ -69,7 +69,7 @@ public class EvcilHayvanController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: EvcilHayvan/HayvanDuzenle/5
+    
     public async Task<IActionResult> HayvanDuzenle(int? id)
     {
         if (id == null) return NotFound();
@@ -88,7 +88,7 @@ public class EvcilHayvanController : Controller
         });
     }
 
-    // POST: EvcilHayvan/HayvanDuzenle/5
+    // hayvan duzenleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HayvanDuzenle(int id, HayvanFormModeli model)
@@ -113,7 +113,7 @@ public class EvcilHayvanController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: EvcilHayvan/HayvanSil/5
+    
     public async Task<IActionResult> HayvanSil(int? id)
     {
         if (id == null) return NotFound();
@@ -124,7 +124,7 @@ public class EvcilHayvanController : Controller
         return View(hayvan);
     }
 
-    // POST: EvcilHayvan/HayvanSil/5
+    // hayvan silme
     [HttpPost, ActionName("HayvanSil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HayvanSilOnay(int id)

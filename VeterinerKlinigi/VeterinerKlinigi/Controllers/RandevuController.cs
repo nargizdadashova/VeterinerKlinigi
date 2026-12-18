@@ -22,7 +22,7 @@ public class RandevuController : Controller
 
     private string GirisYapanId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // GET: Randevu  (üyenin kendi randevuları)
+    // raandevu sayfası
     public async Task<IActionResult> Index()
     {
         var randevular = await _context.Randevular
@@ -35,7 +35,7 @@ public class RandevuController : Controller
         return View(randevular);
     }
 
-    // Açılır listeleri doldurur
+    
     private async Task ListeleriYukle()
     {
         var hayvanlar = await _context.EvcilHayvanlar
@@ -50,7 +50,7 @@ public class RandevuController : Controller
         ViewBag.Hizmetler = new SelectList(hizmetler, "Id", "Ad");
     }
 
-    // GET: Randevu/RandevuAl?evcilHayvanId=1&hizmetId=2&tarih=2026-12-07
+    // randevu alma
     public async Task<IActionResult> RandevuAl(int? evcilHayvanId, int? hizmetId, DateTime? tarih)
     {
         await ListeleriYukle();
@@ -61,7 +61,7 @@ public class RandevuController : Controller
             Tarih = tarih
         };
 
-        // Hizmet ve tarih seçildiyse uygun saatleri getir
+        // Hizmet ve tarih seçildiyse uygun saatleri getirir
         if (hizmetId != null && tarih != null)
         {
             if (tarih.Value.Date < DateTime.Today)
@@ -72,7 +72,7 @@ public class RandevuController : Controller
         return View(model);
     }
 
-    // POST: Randevu/RandevuOlustur  (bir saat seçilince)
+    // randevuyu oluştutru
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> RandevuOlustur(int evcilHayvanId, int hizmetId, int hekimId, DateTime baslangic)

@@ -22,7 +22,7 @@ public class RandevuYonetimController : Controller
     private string GirisYapanId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     private bool AdminMi => User.IsInRole("Admin");
 
-    // GET: RandevuYonetim
+    
     public async Task<IActionResult> Index()
     {
         var sorgu = _context.Randevular
@@ -31,11 +31,11 @@ public class RandevuYonetimController : Controller
             .Include(r => r.Hekim)
             .AsQueryable();
 
-        // Veteriner sadece KENDİ randevularını görür, admin hepsini
+        // Veteriner sadece kendi randevularını görür, admin hepsini görür
         if (!AdminMi)
             sorgu = sorgu.Where(r => r.Hekim.KullaniciId == GirisYapanId);
 
-        // Bekleyenler en üstte (Bekliyor = 0), sonra tarihe göre
+        // Bekleyenler en üstte gözükür
         var liste = await sorgu
             .OrderBy(r => r.Durum)
             .ThenBy(r => r.BaslangicZamani)
@@ -61,7 +61,7 @@ public class RandevuYonetimController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: RandevuYonetim/MuayeneNotu/5   (sadece randevunun kendi hekimi)
+    // muayene notu
     [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> MuayeneNotu(int id)
     {
@@ -72,7 +72,7 @@ public class RandevuYonetimController : Controller
         return View(new MuayeneNotuModeli { Id = id, Not = randevu.MuayeneNotu ?? string.Empty });
     }
 
-    // POST: RandevuYonetim/MuayeneNotu/5
+    // muayene notu oluşturur
     [HttpPost]
     [Authorize(Roles = "Veteriner")]
     [ValidateAntiForgeryToken]
@@ -98,7 +98,7 @@ public class RandevuYonetimController : Controller
         return View(model);
     }
 
-    // Randevu, giriş yapan veterinerin kendi randevusu mu?
+    // randevu veterinerin kendi randevusu olup olmadığıı sorgular
     private Task<Randevu?> KendiRandevum(int id) =>
         _context.Randevular
             .Include(r => r.EvcilHayvan).Include(r => r.Hizmet)

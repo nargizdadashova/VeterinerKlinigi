@@ -17,8 +17,8 @@ public class RaporlarApiController : ControllerBase
         _context = context;
     }
 
-    // GET api/raporlar/hizmet-ozeti?baslangic=2026-12-01&bitis=2026-12-31
-    // → hizmet türüne göre randevu sayısı ve ciro (onaylı + tamamlanan randevular)
+    
+    // hizmet türüne göre randevu sayısı 
     [HttpGet("hizmet-ozeti")]
     public async Task<ActionResult<List<HizmetRaporDto>>> HizmetOzeti(
         [FromQuery] DateTime? baslangic, [FromQuery] DateTime? bitis)

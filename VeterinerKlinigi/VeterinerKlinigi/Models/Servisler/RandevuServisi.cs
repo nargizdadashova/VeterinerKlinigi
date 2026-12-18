@@ -14,11 +14,11 @@ public class RandevuServisi : IRandevuServisi
         _context = context;
     }
 
-    // Bu iki aralık çakışıyor mu?  (A.baslangic < B.bitis) VE (B.baslangic < A.bitis)
+    // iki aralığın çakışıp çakışmadığına bakar
     private static bool Cakisiyor(DateTime baslangic1, DateTime bitis1, DateTime baslangic2, DateTime bitis2)
         => baslangic1 < bitis2 && baslangic2 < bitis1;
 
-    // Hekimi meşgul eden randevular (reddedilenler yer tutmaz)
+    
     private static readonly RandevuDurumu[] YerTutanDurumlar =
         { RandevuDurumu.Bekliyor, RandevuDurumu.Onaylandi };
 
@@ -31,13 +31,13 @@ public class RandevuServisi : IRandevuServisi
         var gunSonu = gunBasi.AddDays(1);
         var gun = gunBasi.DayOfWeek;
 
-        // Hizmeti verebilen hekimler ve o günkü müsaitlikleri
+        // Hizmeti verebilen hekimler ve  müsaitlikleri
         var hekimler = await _context.Hekimler
             .Where(h => h.Hizmetler.Any(x => x.HizmetId == hizmetId))
             .Include(h => h.Musaitlikler.Where(m => m.Gun == gun))
             .ToListAsync();
 
-        // O günün dolu randevuları
+        //  dolu randevular
         var randevular = await _context.Randevular
             .Where(r => r.BaslangicZamani >= gunBasi && r.BaslangicZamani < gunSonu
                         && YerTutanDurumlar.Contains(r.Durum))
@@ -69,10 +69,9 @@ public class RandevuServisi : IRandevuServisi
         }
         return sonuc.OrderBy(x => x.Baslangic).ThenBy(x => x.HekimAdSoyad).ToList();
     }
-
+    // randevu oluşturma
     public async Task<IslemSonucu> OlusturAsync(string sahipId, int evcilHayvanId, int hizmetId, int hekimId, DateTime baslangic)
     {
-        // 1) Hayvan bu kullanıcıya ait mi? (yetki servis içinde de kontrol edilir)
         var hayvan = await _context.EvcilHayvanlar
             .FirstOrDefaultAsync(h => h.Id == evcilHayvanId && h.SahipId == sahipId);
         if (hayvan == null)
@@ -92,13 +91,13 @@ public class RandevuServisi : IRandevuServisi
         if (!hekim.Hizmetler.Any(x => x.HizmetId == hizmetId))
             return IslemSonucu.Basarisiz($"{hekim.AdSoyad}, '{hizmet.Ad}' hizmetini vermiyor.");
 
-        // 2) Geçmişe randevu olmaz
+        //  Geçmişe randevu oluşmaz
         if (baslangic <= DateTime.Now)
             return IslemSonucu.Basarisiz("Geçmiş bir zamana randevu alınamaz.");
 
         var bitis = baslangic.AddMinutes(hizmet.SureDakika);
 
-        // 3) Hekim o gün o saatler arasında çalışıyor mu? (hizmet süresi dahil)
+        //  Hekim o gün o saatler arasında çalışıp çalışmadığına bakar
         var musait = hekim.Musaitlikler.Any(m =>
             m.Gun == baslangic.DayOfWeek
             && bitis.Date == baslangic.Date
@@ -108,7 +107,7 @@ public class RandevuServisi : IRandevuServisi
             return IslemSonucu.Basarisiz(
                 $"{hekim.AdSoyad}, {baslangic:dd.MM.yyyy} günü {baslangic:HH:mm}-{bitis:HH:mm} aralığında çalışmıyor.");
 
-        // 4) O günün randevularına bak: hekimde çakışma var mı?
+        
         var gunBasi = baslangic.Date;
         var gunSonu = gunBasi.AddDays(1);
         var gununRandevulari = await _context.Randevular
@@ -125,7 +124,7 @@ public class RandevuServisi : IRandevuServisi
                 $"{hekim.AdSoyad}, {hekimCakisma.BaslangicZamani:HH:mm}-" +
                 $"{hekimCakisma.BaslangicZamani.AddMinutes(hekimCakisma.SureDakika):HH:mm} arasında başka bir randevuya sahip.");
 
-        // 5) Aynı hayvanın aynı saatte başka randevusu var mı?
+        //Aynı hayvanın aynı saatte başka randevusunun olup olmadığına bakar
         var hayvanCakisma = gununRandevulari.FirstOrDefault(r =>
             r.EvcilHayvanId == evcilHayvanId
             && Cakisiyor(baslangic, bitis, r.BaslangicZamani, r.BaslangicZamani.AddMinutes(r.SureDakika)));
@@ -133,7 +132,8 @@ public class RandevuServisi : IRandevuServisi
             return IslemSonucu.Basarisiz(
                 $"{hayvan.Ad} için {hayvanCakisma.BaslangicZamani:HH:mm} saatinde zaten bir randevu var.");
 
-        // 6) Randevuyu "Bekliyor" olarak oluştur. Süre ve ücret o anki değerlerle kopyalanır.
+        // randevu "Bekliyor" olarak oluşturulur
+
         var randevu = new Randevu
         {
             EvcilHayvanId = evcilHayvanId,

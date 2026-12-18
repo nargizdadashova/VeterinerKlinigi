@@ -8,7 +8,7 @@ namespace VeterinerKlinigi.Controllers
 {
     public class HomeController : Controller
     {
-        // HomeController.cs içine _context tanımlı değilse constructor'dan alın:
+        
         private readonly UygulamaDbContext _context;
 
         public HomeController(UygulamaDbContext context)
@@ -16,7 +16,7 @@ namespace VeterinerKlinigi.Controllers
             _context = context;
         }
 
-        // Herkese açık hekim vitrini
+        // Herkese açık hekimler
         public async Task<IActionResult> Hekimler()
         {
             var hekimler = await _context.Hekimler

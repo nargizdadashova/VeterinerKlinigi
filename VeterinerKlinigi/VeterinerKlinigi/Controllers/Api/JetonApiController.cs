@@ -23,7 +23,7 @@ public class JetonApiController : ControllerBase
         _imzaAnahtari = imzaAnahtari;
     }
 
-    // POST api/jeton  → e-posta + parola ile 8 saat geçerli jeton verir
+    // e-posta ve parola ile 8 saat geçerli jeton verir
     [HttpPost]
     public async Task<ActionResult> JetonAl(JetonIstegiDto istek)
     {

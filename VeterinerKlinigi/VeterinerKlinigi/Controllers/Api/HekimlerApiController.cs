@@ -17,7 +17,7 @@ public class HekimlerApiController : ControllerBase
         _randevuServisi = randevuServisi;
     }
 
-    // GET api/hekimler  → tüm veteriner hekimler
+    // tüm veterinerler
     [HttpGet]
     public async Task<ActionResult<List<HekimDto>>> TumHekimler()
     {
@@ -32,14 +32,14 @@ public class HekimlerApiController : ControllerBase
         return Ok(hekimler);
     }
 
-    // GET api/hekimler/uygun?hizmetId=1&tarih=2026-12-08
-    //  belirli tarihte, seçilen hizmet için uygun hekimler ve saatleri
+    
+    //  belirli tarihte, seçilen hizmet için uygun hekimler ve saatlerini gosterir
     [HttpGet("uygun")]
     public async Task<ActionResult<List<UygunHekimDto>>> UygunHekimler(
         [FromQuery] int hizmetId, [FromQuery] DateTime? tarih)
     {
         if (tarih == null)
-            return BadRequest(new { hata = "tarih parametresi zorunludur (örn. 2026-12-08)." });
+            return BadRequest(new { hata = "tarih zorunludur ornek:2026-12-12" });
         if (tarih.Value.Date < DateTime.Today)
             return BadRequest(new { hata = "Geçmiş bir tarih seçilemez." });
         if (!await _context.Hizmetler.AnyAsync(h => h.Id == hizmetId))

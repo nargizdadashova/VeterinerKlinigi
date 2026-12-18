@@ -18,13 +18,13 @@ public class HekimController : Controller
         _kullaniciYoneticisi = kullaniciYoneticisi;
     }
 
-    // Formdaki hizmet kutucukları için hizmetleri veritabanından yükler
+    //  hizmetleri veritabanından yükler
     private async Task HizmetleriYukle()
     {
         ViewBag.Hizmetler = await _context.Hizmetler.OrderBy(h => h.Ad).ToListAsync();
     }
 
-    // GET: Hekim
+    //  Hekimler sayfası
     public async Task<IActionResult> Index()
     {
         var hekimler = await _context.Hekimler
@@ -35,7 +35,7 @@ public class HekimController : Controller
 
     }
 
-    // GET: Hekim/HekimDetay/5
+    //Hekim detayları
     public async Task<IActionResult> HekimDetay(int? id)
     {
         if (id == null) return NotFound();
@@ -48,14 +48,14 @@ public class HekimController : Controller
         return View(hekim);
     }
 
-    // GET: Hekim/HekimEkle
+    
     public async Task<IActionResult> HekimEkle()
     {
         await HizmetleriYukle();
         return View(new HekimOlusturModeli());
     }
 
-    // POST: Hekim/HekimEkle
+    //Hekim Ekleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HekimEkle(HekimOlusturModeli model)
@@ -66,7 +66,7 @@ public class HekimController : Controller
             return View(model);
         }
 
-        // 1) Giriş hesabını oluştur
+        //  Giriş hesabını oluştur
         var kullanici = new Kullanici
         {
             UserName = model.Eposta,
@@ -86,7 +86,7 @@ public class HekimController : Controller
         
         await _kullaniciYoneticisi.AddToRoleAsync(kullanici, "Veteriner");
 
-        // 3) Hekim kaydını oluştur ve hesaba bağla
+        //  Hekim kaydını oluştur ve hesaba bağla
         var hekim = new Hekim
         {
             AdSoyad = model.AdSoyad,
@@ -94,7 +94,7 @@ public class HekimController : Controller
             KullaniciId = kullanici.Id
         };
 
-        // 4) Seçilen hizmetleri bağla
+        //  Seçilen hizmetleri bağla
         foreach (var hizmetId in model.SecilenHizmetIdleri)
             hekim.Hizmetler.Add(new HekimHizmet { HizmetId = hizmetId });
 
@@ -103,7 +103,7 @@ public class HekimController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: Hekim/HekimDuzenle/5
+    
     public async Task<IActionResult> HekimDuzenle(int? id)
     {
         if (id == null) return NotFound();
@@ -124,7 +124,7 @@ public class HekimController : Controller
         return View(model);
     }
 
-    // POST: Hekim/HekimDuzenle/5
+    // hekim düzenlemee
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HekimDuzenle(int id, HekimDuzenleModeli model)
@@ -160,7 +160,7 @@ public class HekimController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: Hekim/HekimSil/5
+    
     public async Task<IActionResult> HekimSil(int? id)
     {
         if (id == null) return NotFound();
@@ -171,7 +171,7 @@ public class HekimController : Controller
         return View(hekim);
     }
 
-    // POST: Hekim/HekimSil/5
+    // hekim silme
     [HttpPost, ActionName("HekimSil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> HekimSilOnay(int id)

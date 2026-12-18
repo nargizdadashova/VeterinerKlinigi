@@ -22,7 +22,7 @@ public class AsiController : Controller
     private IQueryable<AsiKaydi> BenimAsilarim =>
         _context.AsiKayitlari.Where(a => a.EvcilHayvan.SahipId == GirisYapanId);
 
-    // Hayvan gerçekten benim mi?
+    
     private Task<EvcilHayvan?> HayvanBul(int hayvanId) =>
         _context.EvcilHayvanlar.FirstOrDefaultAsync(h => h.Id == hayvanId && h.SahipId == GirisYapanId);
 
@@ -34,7 +34,7 @@ public class AsiController : Controller
             ModelState.AddModelError(nameof(model.SonrakiDozTarihi), "Sonraki doz tarihi, yapıldığı tarihten önce olamaz.");
     }
 
-    // GET: Asi?hayvanId=5
+    // aşılar sayfası
     public async Task<IActionResult> Index(int hayvanId)
     {
         var hayvan = await HayvanBul(hayvanId);
@@ -48,14 +48,14 @@ public class AsiController : Controller
         return View(asilar);
     }
 
-    // GET: Asi/AsiEkle?hayvanId=5
+    
     public async Task<IActionResult> AsiEkle(int hayvanId)
     {
         if (await HayvanBul(hayvanId) == null) return NotFound();
         return View(new AsiFormModeli { EvcilHayvanId = hayvanId });
     }
 
-    // POST: Asi/AsiEkle
+    // aşı ekle
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AsiEkle(AsiFormModeli model)
@@ -77,7 +77,7 @@ public class AsiController : Controller
         return RedirectToAction(nameof(Index), new { hayvanId = model.EvcilHayvanId });
     }
 
-    // GET: Asi/AsiDuzenle/3
+  
     public async Task<IActionResult> AsiDuzenle(int? id)
     {
         if (id == null) return NotFound();
@@ -95,7 +95,7 @@ public class AsiController : Controller
         });
     }
 
-    // POST: Asi/AsiDuzenle/3
+    // aşı düzenleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AsiDuzenle(int id, AsiFormModeli model)
@@ -108,7 +108,7 @@ public class AsiController : Controller
         TarihKontrolu(model);
         if (!ModelState.IsValid)
         {
-            model.EvcilHayvanId = asi.EvcilHayvanId;   // hayvanı formdan değil kayıttan al
+            model.EvcilHayvanId = asi.EvcilHayvanId;   // hayvanı formdan değil kayıttan alır
             return View(model);
         }
 
@@ -119,7 +119,7 @@ public class AsiController : Controller
         return RedirectToAction(nameof(Index), new { hayvanId = asi.EvcilHayvanId });
     }
 
-    // GET: Asi/AsiSil/3
+    
     public async Task<IActionResult> AsiSil(int? id)
     {
         if (id == null) return NotFound();
@@ -131,7 +131,7 @@ public class AsiController : Controller
         return View(asi);
     }
 
-    // POST: Asi/AsiSil/3
+    //aşı silme
     [HttpPost, ActionName("AsiSil")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AsiSilOnay(int id)
