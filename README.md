@@ -264,6 +264,8 @@ Accept: application/json
     "durum": "Bekliyor"
   }
 ]
+![Hekimler](./VeterinerKlinigi/VeterinerKlinigi/images/hekimlerapi.png)
+
 ```
 
 ---
