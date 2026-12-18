@@ -5,8 +5,7 @@
 - **Ders Grubu:** 1A
 - **GitHub:** https://github.com/nargizdadashova/VeterinerKlinigi
 
-## Proje Hakkında
-veteriner kliniği randevu ve hasta takip sistemi.
+
 
 ## Veritabanı Modeli (ER Diyagramı)
 
